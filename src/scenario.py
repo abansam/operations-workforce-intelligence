@@ -106,6 +106,7 @@ def select(groups, sites, site_id=None):
 CASES = {
     "One more relief worker per site": dict(extra_relief=1), "Two more relief workers per site": dict(extra_relief=2),
     "Four float FTEs": dict(float_ftes=4), "Sick leave starts 25% less often": dict(sick=0.75), "Vacancies filled in half the time": dict(fill=0.5),
+    "Balanced plan, all three changes": dict(extra_relief=2, sick=0.87, fill=0.6),
 }
 
 

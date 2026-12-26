@@ -340,7 +340,7 @@ def scenarios(wb, groups):
     saved = json.loads((ROOT / "src/scenarios.json").read_text())
     s = Sheet(wb, "Scenario", [2, 40, 15] + [15] * 7, tab="C98500")
     ws, put = s.ws, s.put
-    s.title("Staffing and cost scenarios", "Trailing 12 months, December 2025 to November 2026. Edit the yellow column. Results are simulated estimates, not realized savings.")
+    s.title("Staffing and cost scenarios", "Trailing 12 months, December 2025 to November 2026. Edit the yellow column. Results are simulated estimates, not realized savings, and exclude hiring or attendance programme spending.")
     put("B4", "Site", bold=True)
     s.input("C4", "All sites")
     choose(ws, "C4", "=lst_sites", "Pick a site from the list.")
