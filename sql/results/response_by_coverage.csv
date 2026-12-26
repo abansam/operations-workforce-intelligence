@@ -1,0 +1,5 @@
+band,incidents,response_within_target,high_severity_minutes
+1. 97% or more,2960,0.8507,3.91
+2. 90% to 97%,327,0.8012,3.89
+3. 80% to 90%,922,0.7408,4.44
+4. Below 80%,388,0.6546,5.32

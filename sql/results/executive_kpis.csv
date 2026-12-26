@@ -1,0 +1,12 @@
+kpi_id,current_value,prior_year_value,change,target_value
+operating_cost,10813073.6,10397813.35,415260.25,
+budget_variance,-0.00794,-0.01848,0.01054,0.0
+coverage,0.94074,0.94449,-0.00375,0.97
+overtime_share,0.06793,0.06226,0.00567,0.05
+absence_rate,0.07877,0.07404,0.00474,0.05
+vacancy_rate,0.03933,0.04519,-0.00585,0.04
+occupancy,0.94384,0.91843,0.02541,
+cost_per_bed_night,110.4344,109.13131,1.30308,
+incidents_per_1000,11.81649,11.9335,-0.11701,
+response_within_target,0.81504,0.80475,0.01029,0.8
+hours_per_bed_night,2.22276,2.26789,-0.04513,

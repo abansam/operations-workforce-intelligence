@@ -1,0 +1,6 @@
+coverage_source,source_name,sort_order
+REGULAR,Regular,1
+RELIEF,Relief,2
+OVERTIME,Overtime,3
+AGENCY,Agency,4
+UNFILLED,Unfilled,5

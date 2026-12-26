@@ -1,0 +1,8 @@
+gap_reason,reason_name,reason_group,sort_order
+NONE,No gap,None,0
+SICK,Sick,Unplanned absence,1
+PERSONAL,Personal,Unplanned absence,2
+INJURY,Injury,Unplanned absence,3
+VACATION,Vacation,Planned leave,4
+VACANCY,Vacant position,Vacancy,5
+SURGE,Surge post,Demand surge,6

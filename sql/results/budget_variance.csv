@@ -1,0 +1,14 @@
+account_group,account_name,actual,budget,variance,variance_pct,status,impact_rank,net_variance
+Labour,Regular wages,4897285.0,5238588.0,-341304.0,-0.0652,Under,1,-86512.0
+Labour,Paid leave,823672.0,670052.0,153620.0,0.2293,Over,2,-86512.0
+Labour,Overtime,590268.0,452827.0,137441.0,0.3035,Over,3,-86512.0
+Labour,Relief wages,428848.0,517517.0,-88668.0,-0.1713,Under,4,-86512.0
+Non-labour,Food,1041915.0,981359.0,60555.0,0.0617,Over,5,-86512.0
+Labour,Benefits and statutory,1138643.0,1171587.0,-32944.0,-0.0281,Under,6,-86512.0
+Labour,Agency staffing,95036.0,73441.0,21595.0,0.294,Over,7,-86512.0
+Non-labour,Maintenance,179350.0,172586.0,6764.0,0.0392,Over,8,-86512.0
+Labour,Night premium,135638.0,140544.0,-4907.0,-0.0349,Under,9,-86512.0
+Non-labour,Security and IT contracts,210265.0,208542.0,1723.0,0.0083,On plan,10,-86512.0
+Non-labour,Supplies and laundry,323039.0,323640.0,-600.0,-0.0019,On plan,11,-86512.0
+Non-labour,Utilities,182721.0,182508.0,213.0,0.0012,On plan,12,-86512.0
+Non-labour,Lease and insurance,766394.0,766394.0,0.0,0.0,On plan,13,-86512.0

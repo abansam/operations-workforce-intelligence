@@ -1,0 +1,9 @@
+kpi_id,target_value
+coverage,0.97
+overtime_share,0.05
+absence_rate,0.05
+vacancy_rate,0.04
+occupancy_low,0.85
+occupancy_high,0.95
+response_within_target,0.8
+budget_variance,0.0

@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+.claude/
+build/
+**/.pbi/
+# Personal application material stays local
+career/
+# Rebuilt in seconds by src/database.py
+data/operations.sqlite

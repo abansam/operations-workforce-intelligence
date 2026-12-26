@@ -1,0 +1,7 @@
+site_id,site_name,region,base_beds,posts_per_day
+S01,Riverside,South,120,20
+S02,Junction,South,90,16
+S03,Northgate,North,75,14
+S04,Prairie View,Central,60,11
+S05,Foothills,Central,45,9
+S06,Cedar,North,30,7

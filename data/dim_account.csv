@@ -1,0 +1,14 @@
+account_id,account_name,account_group
+5100,Regular wages,Labour
+5110,Paid leave,Labour
+5120,Relief wages,Labour
+5130,Overtime,Labour
+5140,Agency staffing,Labour
+5150,Night premium,Labour
+5160,Benefits and statutory,Labour
+6100,Food,Non-labour
+6200,Supplies and laundry,Non-labour
+6300,Utilities,Non-labour
+6400,Maintenance,Non-labour
+6500,Lease and insurance,Non-labour
+6600,Security and IT contracts,Non-labour
