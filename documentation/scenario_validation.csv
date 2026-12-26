@@ -1,0 +1,6 @@
+case,model_cost,simulated_cost,model_overtime_hours,simulated_overtime_hours,model_unfilled_hours,simulated_unfilled_hours,float_use,simulated_cost_ci,seeds,within_interval
+One more relief worker per site,19326.06,11612.94,-2607.82,-2192.04,-2001.88,-1816.0,0.8,35057.84,24,True
+Two more relief workers per site,38652.12,19114.81,-5215.65,-4582.88,-4003.76,-3456.0,0.8,43202.52,24,True
+Four float FTEs,66105.21,59260.31,-3945.13,-3926.38,-3027.44,-3268.0,0.98,40571.53,24,True
+Sick leave starts 25% less often,-132107.03,-103724.83,-1591.65,-1829.42,-1396.18,-1964.5,0.8,29881.24,24,True
+Vacancies filled in half the time,66606.29,80552.51,-2114.15,-1800.96,-1886.72,-2574.5,0.8,33392.12,24,True

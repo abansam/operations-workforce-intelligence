@@ -1,8 +1,8 @@
-site,budget_variance,hours_not_worked,share_not_worked,value_at_regular_rate,variance_if_fully_staffed
-Junction,21895.0,2497.0,0.0515,78656.0,100551.0
-Northgate,11833.0,3553.0,0.0828,110488.0,122321.0
-Riverside,10793.0,1623.0,0.0272,51802.0,62595.0
-Cedar,-42126.0,1052.0,0.0513,33347.0,-8779.0
-Foothills,-44313.0,3792.0,0.1391,126055.0,81742.0
-Prairie View,-44595.0,1192.0,0.0367,38114.0,-6481.0
-Network,-86512.0,13709.0,0.0593,438461.0,351949.0
+site_name,budget_variance,hours_not_worked,share_not_worked,value_at_standard_rate,variance_if_fully_staffed
+Northgate,11833.0,3553.0,0.0828,111934.0,123767.0
+Junction,21895.0,2497.0,0.0515,79276.0,101171.0
+Foothills,-44313.0,3792.0,0.1391,126385.0,82072.0
+Riverside,10793.0,1623.0,0.0272,52334.0,63127.0
+Prairie View,-44595.0,1192.0,0.0367,38213.0,-6381.0
+Cedar,-42126.0,1052.0,0.0513,33736.0,-8390.0
+Network,-86512.0,13709.0,0.0593,441877.0,355365.0

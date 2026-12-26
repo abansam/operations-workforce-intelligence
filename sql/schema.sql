@@ -19,7 +19,8 @@ CREATE TABLE dim_coverage_source (coverage_source TEXT PRIMARY KEY, source_name 
 CREATE TABLE dim_kpi_target (kpi_id TEXT PRIMARY KEY, target_value REAL NOT NULL);
 CREATE TABLE dim_pay_rate (
   department_id TEXT NOT NULL REFERENCES dim_department, fiscal_year INTEGER NOT NULL, pay_step INTEGER NOT NULL,
-  hourly_rate REAL NOT NULL CHECK (hourly_rate > 0), PRIMARY KEY (department_id, fiscal_year, pay_step));
+  hourly_rate REAL NOT NULL CHECK (hourly_rate > 0),
+  loaded_rate REAL NOT NULL CHECK (loaded_rate > hourly_rate), PRIMARY KEY (department_id, fiscal_year, pay_step));
 CREATE TABLE dim_employee (
   employee_id TEXT PRIMARY KEY, site_id TEXT NOT NULL REFERENCES dim_site, department_id TEXT NOT NULL REFERENCES dim_department,
   home_shift TEXT NOT NULL CHECK (home_shift IN ('D', 'N', 'R')), employment_type TEXT NOT NULL CHECK (employment_type IN ('Full-time', 'Relief')),
@@ -78,9 +79,12 @@ SELECT d.month_start, d.fiscal_year, d.fiscal_month, f.site_id, f.shift_code, f.
   SUM(CASE WHEN gap_reason = 'VACANCY'  THEN required_hours ELSE 0 END) AS vacancy_hours,
   SUM(CASE WHEN gap_reason = 'SURGE'    THEN required_hours ELSE 0 END) AS surge_hours,
   SUM(paid_leave_hours) AS paid_leave_hours,
+  -- Hours nobody worked, priced at the standard rate (pay step 1 plus benefits) so every report shows one value.
+  SUM((required_hours - worked_hours) * p.loaded_rate) AS unworked_value,
   SUM(regular_cost) AS regular_cost, SUM(leave_cost) AS leave_cost, SUM(relief_cost) AS relief_cost, SUM(overtime_cost) AS overtime_cost,
   SUM(agency_cost) AS agency_cost, SUM(premium_cost) AS premium_cost, SUM(benefits_cost) AS benefits_cost
 FROM fact_shift f JOIN dim_date d ON d.date_key = f.shift_date JOIN dim_gap_reason g USING (gap_reason)
+JOIN dim_pay_rate p ON p.department_id = f.department_id AND p.fiscal_year = d.fiscal_year AND p.pay_step = 1
 GROUP BY 1, 2, 3, 4, 5, 6;
 
 CREATE VIEW v_finance_month AS

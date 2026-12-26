@@ -1,0 +1,8 @@
+[
+  {"id": "relief", "name": "Larger relief pool", "note": "Two more casual relief workers at each site, paid only when they work.", "levers": {"relief": 12}},
+  {"id": "recruit", "name": "Faster recruitment", "note": "Vacant positions filled in half the current time.", "levers": {"vacancy": 0.5}},
+  {"id": "attendance", "name": "Attendance support", "note": "Unplanned absence falls by 15%.", "levers": {"absence": 0.15}},
+  {"id": "balanced", "name": "Balanced plan", "note": "Twelve relief workers, vacancies down 40% and absence down 10%.", "levers": {"relief": 12, "vacancy": 0.4, "absence": 0.1}},
+  {"id": "float", "name": "Full-time float team", "note": "Six salaried float staff shared across sites, 80% usefully deployed.", "levers": {"float_ftes": 6, "float_use": 0.8}},
+  {"id": "demand", "name": "Demand up 5%", "note": "Stress test: 5% more bed nights with no staffing response.", "levers": {"demand": 0.05}}
+]

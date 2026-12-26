@@ -34,21 +34,15 @@ WHERE c.fiscal_year = 2027;
 
 -- name: hidden_shortfall
 -- We are under budget. How much of that is work that never happened?
-WITH rate AS (
-  SELECT f.site_id, f.department_id, SUM(regular_cost) / SUM(worked_hours) * 1.18 AS loaded_rate
-  FROM fact_shift f JOIN dim_date d ON d.date_key = f.shift_date WHERE d.fiscal_year = 2027 AND coverage_source = 'REGULAR' GROUP BY 1, 2),
-gap AS (
-  SELECT site_id, department_id, SUM(required_hours) AS required_hours, SUM(required_hours - worked_hours) AS hours_not_worked
-  FROM v_workforce_month WHERE fiscal_year = 2027 GROUP BY 1, 2),
-valued AS (
-  SELECT site_id, SUM(required_hours) AS required_hours, SUM(hours_not_worked) AS hours_not_worked, SUM(hours_not_worked * loaded_rate) AS value_not_worked
-  FROM gap JOIN rate USING (site_id, department_id) GROUP BY 1),
-fin AS (SELECT site_id, SUM(actual) - SUM(budget) AS variance FROM v_finance_month WHERE fiscal_year = 2027 AND is_actual = 1 GROUP BY 1)
-SELECT COALESCE(s.site_name, 'Network') AS site, ROUND(SUM(variance)) AS budget_variance, ROUND(SUM(hours_not_worked)) AS hours_not_worked,
-  ROUND(SUM(hours_not_worked) / SUM(required_hours), 4) AS share_not_worked, ROUND(SUM(value_not_worked)) AS value_at_regular_rate,
-  ROUND(SUM(variance) + SUM(value_not_worked)) AS variance_if_fully_staffed
-FROM (SELECT site_id, * FROM valued JOIN fin USING (site_id) UNION ALL SELECT 'ALL', * FROM valued JOIN fin USING (site_id)) x
-LEFT JOIN dim_site s ON s.site_id = x.site_id GROUP BY x.site_id ORDER BY x.site_id = 'ALL', budget_variance DESC;
+WITH ops AS (
+  SELECT site_id, SUM(required_hours) AS required_hours, SUM(required_hours - worked_hours) AS not_worked, SUM(unworked_value) AS value
+  FROM v_workforce_month WHERE fiscal_year = 2027 GROUP BY 1),
+fin AS (SELECT site_id, SUM(actual) - SUM(budget) AS variance FROM v_finance_month WHERE fiscal_year = 2027 AND is_actual = 1 GROUP BY 1),
+x AS (SELECT site_name, required_hours, not_worked, value, variance FROM ops JOIN fin USING (site_id) JOIN dim_site USING (site_id)),
+y AS (SELECT * FROM x UNION ALL SELECT 'Network', SUM(required_hours), SUM(not_worked), SUM(value), SUM(variance) FROM x)
+SELECT site_name, ROUND(variance) AS budget_variance, not_worked AS hours_not_worked, ROUND(not_worked / required_hours, 4) AS share_not_worked,
+  ROUND(value) AS value_at_standard_rate, ROUND(variance + value) AS variance_if_fully_staffed
+FROM y ORDER BY site_name = 'Network', variance_if_fully_staffed DESC;
 
 -- name: budget_variance
 -- Which accounts move the result, and in which direction?

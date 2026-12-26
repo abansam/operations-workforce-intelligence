@@ -105,7 +105,10 @@ def staffing(seed, service, extra_relief=0, float_ftes=0):
         vac_p = A["vacation_block_probability"]["summer" if d.month in SUMMER else "december" if d.month == 12 else "other"]
         floats = {s: sum(1 for k in range(float_ftes) if "DN"[k % 2] == s and (i + 4 * (k // 2 % 2)) % 8 < 4 and r.random() > 0.105) for s in "DN"}
         float_paid += sum(H for k in range(float_ftes) if (i + 4 * (k // 2 % 2)) % 8 < 4)
-        for si, site in enumerate(A["sites"]):
+        order = list(enumerate(A["sites"]))
+        if float_ftes:  # network float staff go to a random site first, so no site is favoured
+            random.Random(seed * 10_000 + i).shuffle(order)
+        for si, site in order:
             sid, cycle = site["id"], (i + si) % 8
             crew_on, day_in_block = (0, cycle) if cycle < 4 else (1, cycle - 4)
             # Turnover and recruitment
@@ -302,8 +305,8 @@ def dimensions():
                                      ("SURGE", "Surge post", "Demand surge", 6)], columns=["gap_reason", "reason_name", "reason_group", "sort_order"]),
         dim_coverage_source=pd.DataFrame([("REGULAR", "Regular", 1), ("RELIEF", "Relief", 2), ("OVERTIME", "Overtime", 3), ("AGENCY", "Agency", 4), ("UNFILLED", "Unfilled", 5)],
                                          columns=["coverage_source", "source_name", "sort_order"]),
-        dim_pay_rate=pd.DataFrame([(d["id"], fy, k, pay_rate(d["id"], k, fy)) for d in A["departments"] for fy in (2025, 2026, 2027) for k in range(4)],
-                                  columns=["department_id", "fiscal_year", "pay_step", "hourly_rate"]),
+        dim_pay_rate=pd.DataFrame([(d["id"], fy, k, pay_rate(d["id"], k, fy), round(pay_rate(d["id"], k, fy) * (1 + A["loading"]["regular"]), 2)) for d in A["departments"] for fy in (2025, 2026, 2027) for k in range(4)],
+                                  columns=["department_id", "fiscal_year", "pay_step", "hourly_rate", "loaded_rate"]),
         dim_kpi_target=pd.DataFrame(list(A["targets"].items()), columns=["kpi_id", "target_value"]),
     )
 
