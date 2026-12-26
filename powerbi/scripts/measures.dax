@@ -1,0 +1,356 @@
+// Generated from src/powerbi.py. Every measure in the model, by folder.
+
+// Workforce | Hours needed to fill every post.
+[Required Hours] =
+SUM('Shift Posts'[Required])
+
+// Workforce | Hours on the standing rotation. Excludes surge posts.
+[Scheduled Hours] =
+SUM('Shift Posts'[Scheduled])
+
+// Workforce | Hours worked by any staff, including agency.
+[Worked Hours] =
+SUM('Shift Posts'[Worked])
+
+// Workforce | Worked hours divided by required hours.
+[Coverage %] =
+DIVIDE([Worked Hours], [Required Hours])
+
+// Workforce | Coverage less its target, in percentage points.
+[Coverage vs Target] =
+[Coverage %] - LOOKUPVALUE('KPI Target'[Target], 'KPI Target'[KPI], "coverage")
+
+// Workforce | Hours worked by the scheduled employee.
+[Regular Hours] =
+CALCULATE([Worked Hours], KEEPFILTERS('Coverage Source'[Coverage Source ID] = "REGULAR"))
+
+// Workforce | Hours worked by casual relief staff at straight time.
+[Relief Hours] =
+CALCULATE([Worked Hours], KEEPFILTERS('Coverage Source'[Coverage Source ID] = "RELIEF"))
+
+// Workforce | Hours worked by off-rotation staff at 1.5 times pay.
+[Overtime Hours] =
+CALCULATE([Worked Hours], KEEPFILTERS('Coverage Source'[Coverage Source ID] = "OVERTIME"))
+
+// Workforce | Hours worked by agency staff.
+[Agency Hours] =
+CALCULATE([Worked Hours], KEEPFILTERS('Coverage Source'[Coverage Source ID] = "AGENCY"))
+
+// Workforce | Hours on posts nobody covered.
+[Unfilled Hours] =
+CALCULATE([Required Hours], KEEPFILTERS('Coverage Source'[Coverage Source ID] = "UNFILLED"))
+
+// Workforce | Unfilled posts plus late starts and early finishes.
+[Hours Not Worked] =
+[Required Hours] - [Worked Hours]
+
+// Workforce | Overtime hours divided by worked hours.
+[Overtime Share] =
+DIVIDE([Overtime Hours], [Worked Hours])
+
+// Workforce | Sick, personal and injury hours.
+[Absence Hours] =
+CALCULATE([Required Hours], KEEPFILTERS('Gap Reason'[Reason Group] = "Unplanned absence"))
+
+// Workforce | Vacation hours.
+[Vacation Hours] =
+CALCULATE([Required Hours], KEEPFILTERS('Gap Reason'[Reason Group] = "Planned leave"))
+
+// Workforce | Scheduled hours with no employee assigned.
+[Vacancy Hours] =
+CALCULATE([Required Hours], KEEPFILTERS('Gap Reason'[Reason Group] = "Vacancy"))
+
+// Workforce | Hours that needed cover for any reason.
+[Gap Hours] =
+CALCULATE([Required Hours], KEEPFILTERS('Gap Reason'[Gap Reason ID] <> "NONE"))
+
+// Workforce | Unplanned absence divided by scheduled hours.
+[Absence Rate] =
+DIVIDE([Absence Hours], [Scheduled Hours])
+
+// Workforce | Vacant hours divided by scheduled hours.
+[Vacancy Rate] =
+DIVIDE([Vacancy Hours], [Scheduled Hours])
+
+// Workforce | Relief workers on the roster of the selected sites and departments.
+[Relief Staff] =
+CALCULATE(
+    COUNTROWS('Employee'),
+    'Employee'[Employment Type] = "Relief",
+    TREATAS(VALUES('Site'[Site ID]), 'Employee'[Home Site ID]),
+    TREATAS(VALUES('Department'[Department ID]), 'Employee'[Home Department ID])
+)
+
+// Workforce | 1 is the site with the lowest coverage.
+[Site Coverage Rank] =
+IF(
+    HASONEVALUE('Site'[Site]),
+    RANKX(ALLSELECTED('Site'[Site]), [Coverage %], , ASC, Dense)
+)
+
+// Workforce | Rolling three-month coverage, weighted by hours.
+[Coverage 3-Month Average] =
+VAR LastDay = MIN(MAX('Date'[Date]), [Last Actual Date])
+RETURN CALCULATE([Coverage %], DATESINPERIOD('Date'[Date], LastDay, -3, MONTH))
+
+// Workforce | Coverage in the same months last year.
+[Coverage PY] =
+CALCULATE(
+    [Coverage %],
+    SAMEPERIODLASTYEAR(CALCULATETABLE(VALUES('Date'[Date]), KEEPFILTERS('Date'[Is Actual] = 1)))
+)
+
+// Workforce | Overtime share in the same months last year.
+[Overtime Share PY] =
+CALCULATE(
+    [Overtime Share],
+    SAMEPERIODLASTYEAR(CALCULATETABLE(VALUES('Date'[Date]), KEEPFILTERS('Date'[Is Actual] = 1)))
+)
+
+// Finance | Actual operating expenditure from the ledger.
+[Operating Cost] =
+SUM('Ledger'[Amount])
+
+// Finance | Budget for months that have actuals.
+[Budget] =
+CALCULATE(SUM('Budget'[Amount]), KEEPFILTERS('Date'[Is Actual] = 1))
+
+// Finance | Budget for every month in the selection.
+[Full-Year Budget] =
+SUM('Budget'[Amount])
+
+// Finance | Actual less budget. Positive means over budget.
+[Budget Variance] =
+[Operating Cost] - [Budget]
+
+// Finance | Budget variance as a share of budget.
+[Budget Variance %] =
+DIVIDE([Budget Variance], [Budget])
+
+// Finance | All staffing accounts, including benefits and agency.
+[Labour Cost] =
+CALCULATE([Operating Cost], KEEPFILTERS('Account'[Account Group] = "Labour"))
+
+// Finance | Overtime pay before statutory loading. Matches ledger account 5130.
+[Overtime Cost] =
+SUM('Shift Posts'[Overtime Pay])
+
+// Finance | Operating cost in the same months last year.
+[Operating Cost PY] =
+CALCULATE(
+    [Operating Cost],
+    SAMEPERIODLASTYEAR(CALCULATETABLE(VALUES('Date'[Date]), KEEPFILTERS('Date'[Is Actual] = 1)))
+)
+
+// Finance | Change on the same months last year.
+[Operating Cost YoY %] =
+DIVIDE([Operating Cost] - [Operating Cost PY], [Operating Cost PY])
+
+// Finance | Change on the previous month. Use with months on the axis.
+[Operating Cost MoM %] =
+VAR PreviousMonth = CALCULATE([Operating Cost], DATEADD('Date'[Date], -1, MONTH))
+RETURN IF(NOT ISBLANK([Operating Cost]), DIVIDE([Operating Cost] - PreviousMonth, PreviousMonth))
+
+// Finance | Fiscal year-to-date cost. The fiscal year ends 31 March.
+[Operating Cost FYTD] =
+IF(
+    MIN('Date'[Date]) <= [Last Actual Date],
+    TOTALYTD([Operating Cost], 'Date'[Date], "03-31")
+)
+
+// Finance | Fiscal year-to-date budget.
+[Budget FYTD] =
+TOTALYTD([Full-Year Budget], 'Date'[Date], "03-31")
+
+// Finance | Operating cost divided by occupied bed nights.
+[Cost per Bed Night] =
+DIVIDE([Operating Cost], [Bed Nights])
+
+// Finance | Hours not worked at the standard loaded rate. An avoided bill, not a saving.
+[Value Not Worked] =
+SUMX(
+    SUMMARIZE('Shift Posts', 'Department'[Department ID], 'Date'[Fiscal Year]),
+    [Hours Not Worked]
+        * LOOKUPVALUE(
+            'Pay Rate'[Loaded Rate],
+            'Pay Rate'[Department ID], 'Department'[Department ID],
+            'Pay Rate'[Fiscal Year], 'Date'[Fiscal Year],
+            'Pay Rate'[Pay Step], 1
+        )
+)
+
+// Finance | Budget variance had every required hour been worked.
+[Variance If Fully Staffed] =
+[Budget Variance] + [Value Not Worked]
+
+// Finance | Months without actuals: last year's month times year-to-date growth, by account group.
+[Forecast Cost] =
+VAR LastDay = [Last Actual Date]
+VAR CurrentYear = YEAR(LastDay) + IF(MONTH(LastDay) >= 4, 1, 0)
+VAR ActualMonths = MOD(MONTH(LastDay) - 4, 12) + 1
+RETURN
+SUMX(
+    VALUES('Account'[Account Group]),
+    VAR ThisYear = CALCULATE([Operating Cost], REMOVEFILTERS('Date'), 'Date'[Fiscal Year] = CurrentYear, 'Date'[Fiscal Month] <= ActualMonths)
+    VAR LastYear = CALCULATE([Operating Cost], REMOVEFILTERS('Date'), 'Date'[Fiscal Year] = CurrentYear - 1, 'Date'[Fiscal Month] <= ActualMonths)
+    VAR SameMonthsLastYear = CALCULATE([Operating Cost], SAMEPERIODLASTYEAR(CALCULATETABLE(VALUES('Date'[Date]), KEEPFILTERS('Date'[Is Actual] = 0))))
+    RETURN SameMonthsLastYear * DIVIDE(ThisYear, LastYear)
+)
+
+// Finance | Actual cost to date plus forecast for remaining months.
+[Outlook] =
+[Operating Cost] + [Forecast Cost]
+
+// Service | Occupied beds, counted once per night.
+[Bed Nights] =
+SUM('Daily Service'[Nights])
+
+// Service | Bed nights divided by beds available, including winter overflow.
+[Occupancy] =
+DIVIDE([Bed Nights], SUM('Daily Service'[Beds]))
+
+// Service | Requests above available beds.
+[Unmet Requests] =
+SUM('Daily Service'[Unmet])
+
+// Service | Reported incidents.
+[Incident Count] =
+COUNTROWS('Incidents')
+
+// Service | Incidents per 1,000 bed nights.
+[Incidents per 1,000] =
+DIVIDE(1000 * [Incident Count], [Bed Nights])
+
+// Service | Share of incidents answered within the severity target.
+[Response in Target] =
+DIVIDE(SUM('Incidents'[Within Target]), [Incident Count])
+
+// Service | Median minutes to respond.
+[Median Response Minutes] =
+MEDIAN('Incidents'[Minutes])
+
+// Scenario | Simulated change in annual staffing cost for the chosen levers. Not a realized saving.
+[Scenario Staffing Change] =
+VAR LastDay = [Last Actual Date]
+VAR Months12 = CALCULATETABLE(VALUES('Date'[Date]), REMOVEFILTERS('Date'), 'Date'[Date] > EDATE(LastDay, -12), 'Date'[Date] <= LastDay)
+VAR ReliefAdded = [Relief Workers Added Value]
+VAR VacancyCut = [Vacancy Reduction Value]
+VAR AbsenceCut = [Absence Reduction Value]
+RETURN
+SUMX(
+    VALUES('Department'[Staff Group]),
+    VAR IsFrontline = 'Department'[Staff Group] = "Frontline"
+    VAR HRelief = CALCULATE([Relief Hours], Months12)
+    VAR HOvertime = CALCULATE([Overtime Hours], Months12)
+    VAR HAgency = CALCULATE([Agency Hours], Months12)
+    VAR HUnfilled = CALCULATE([Unfilled Hours], Months12)
+    VAR HVacancy = CALCULATE([Vacancy Hours], Months12)
+    VAR HAbsence = CALCULATE([Absence Hours], Months12)
+    VAR HVacation = CALCULATE([Vacation Hours], Months12)
+    VAR HScheduled = CALCULATE([Scheduled Hours], Months12)
+    VAR LeaveShare = DIVIDE(HAbsence + HVacation, HScheduled - HVacancy)
+    -- Avoided gaps shrink every source of cover in today's proportions
+    VAR Factor = 1 + DIVIDE(-AbsenceCut * HAbsence - VacancyCut * HVacancy * (1 - LeaveShare), HRelief + HOvertime + HAgency + HUnfilled)
+    VAR Pool = (HOvertime + HAgency + HUnfilled) * Factor
+    -- Added relief workers cover frontline posts only and match the hours existing relief workers accept
+    VAR Moved = IF(IsFrontline, MIN(ReliefAdded * DIVIDE(HRelief, [Relief Staff]), Pool), 0)
+    VAR Remaining = Factor * (1 - DIVIDE(Moved, Pool))
+    RETURN
+        VAR RegularRate = DIVIDE(CALCULATE(SUM('Shift Posts'[Regular Cost]), Months12), CALCULATE([Regular Hours], Months12)) * 1.18
+        VAR ReliefRate = DIVIDE(CALCULATE(SUM('Shift Posts'[Relief Cost]), Months12), HRelief) * 1.13
+        VAR OvertimeRate = DIVIDE(CALCULATE([Overtime Cost], Months12), HOvertime) * 1.09
+        RETURN
+            (HRelief * Factor + Moved - HRelief) * ReliefRate
+                + HOvertime * (Remaining - 1) * OvertimeRate
+                + HAgency * (Remaining - 1) * 46
+                + VacancyCut * HVacancy * RegularRate
+)
+
+// Scenario | Overtime hours over 12 months under the chosen levers.
+[Scenario Overtime Hours] =
+VAR LastDay = [Last Actual Date]
+VAR Months12 = CALCULATETABLE(VALUES('Date'[Date]), REMOVEFILTERS('Date'), 'Date'[Date] > EDATE(LastDay, -12), 'Date'[Date] <= LastDay)
+VAR ReliefAdded = [Relief Workers Added Value]
+VAR VacancyCut = [Vacancy Reduction Value]
+VAR AbsenceCut = [Absence Reduction Value]
+RETURN
+SUMX(
+    VALUES('Department'[Staff Group]),
+    VAR IsFrontline = 'Department'[Staff Group] = "Frontline"
+    VAR HRelief = CALCULATE([Relief Hours], Months12)
+    VAR HOvertime = CALCULATE([Overtime Hours], Months12)
+    VAR HAgency = CALCULATE([Agency Hours], Months12)
+    VAR HUnfilled = CALCULATE([Unfilled Hours], Months12)
+    VAR HVacancy = CALCULATE([Vacancy Hours], Months12)
+    VAR HAbsence = CALCULATE([Absence Hours], Months12)
+    VAR HVacation = CALCULATE([Vacation Hours], Months12)
+    VAR HScheduled = CALCULATE([Scheduled Hours], Months12)
+    VAR LeaveShare = DIVIDE(HAbsence + HVacation, HScheduled - HVacancy)
+    -- Avoided gaps shrink every source of cover in today's proportions
+    VAR Factor = 1 + DIVIDE(-AbsenceCut * HAbsence - VacancyCut * HVacancy * (1 - LeaveShare), HRelief + HOvertime + HAgency + HUnfilled)
+    VAR Pool = (HOvertime + HAgency + HUnfilled) * Factor
+    -- Added relief workers cover frontline posts only and match the hours existing relief workers accept
+    VAR Moved = IF(IsFrontline, MIN(ReliefAdded * DIVIDE(HRelief, [Relief Staff]), Pool), 0)
+    VAR Remaining = Factor * (1 - DIVIDE(Moved, Pool))
+    RETURN
+        HOvertime * Remaining
+)
+
+// Scenario | Unfilled hours over 12 months under the chosen levers.
+[Scenario Unfilled Hours] =
+VAR LastDay = [Last Actual Date]
+VAR Months12 = CALCULATETABLE(VALUES('Date'[Date]), REMOVEFILTERS('Date'), 'Date'[Date] > EDATE(LastDay, -12), 'Date'[Date] <= LastDay)
+VAR ReliefAdded = [Relief Workers Added Value]
+VAR VacancyCut = [Vacancy Reduction Value]
+VAR AbsenceCut = [Absence Reduction Value]
+RETURN
+SUMX(
+    VALUES('Department'[Staff Group]),
+    VAR IsFrontline = 'Department'[Staff Group] = "Frontline"
+    VAR HRelief = CALCULATE([Relief Hours], Months12)
+    VAR HOvertime = CALCULATE([Overtime Hours], Months12)
+    VAR HAgency = CALCULATE([Agency Hours], Months12)
+    VAR HUnfilled = CALCULATE([Unfilled Hours], Months12)
+    VAR HVacancy = CALCULATE([Vacancy Hours], Months12)
+    VAR HAbsence = CALCULATE([Absence Hours], Months12)
+    VAR HVacation = CALCULATE([Vacation Hours], Months12)
+    VAR HScheduled = CALCULATE([Scheduled Hours], Months12)
+    VAR LeaveShare = DIVIDE(HAbsence + HVacation, HScheduled - HVacancy)
+    -- Avoided gaps shrink every source of cover in today's proportions
+    VAR Factor = 1 + DIVIDE(-AbsenceCut * HAbsence - VacancyCut * HVacancy * (1 - LeaveShare), HRelief + HOvertime + HAgency + HUnfilled)
+    VAR Pool = (HOvertime + HAgency + HUnfilled) * Factor
+    -- Added relief workers cover frontline posts only and match the hours existing relief workers accept
+    VAR Moved = IF(IsFrontline, MIN(ReliefAdded * DIVIDE(HRelief, [Relief Staff]), Pool), 0)
+    VAR Remaining = Factor * (1 - DIVIDE(Moved, Pool))
+    RETURN
+        HUnfilled * Remaining
+)
+
+// Scenario | Overtime hours in the trailing 12 months.
+[Baseline Overtime Hours] =
+VAR LastDay = [Last Actual Date]
+RETURN CALCULATE([Overtime Hours], REMOVEFILTERS('Date'), 'Date'[Date] > EDATE(LastDay, -12), 'Date'[Date] <= LastDay)
+
+// Scenario | Coverage over 12 months under the chosen levers.
+[Scenario Coverage] =
+VAR LastDay = [Last Actual Date]
+VAR Months12 = CALCULATETABLE(VALUES('Date'[Date]), REMOVEFILTERS('Date'), 'Date'[Date] > EDATE(LastDay, -12), 'Date'[Date] <= LastDay)
+VAR Required = CALCULATE([Required Hours], Months12)
+VAR Filled = CALCULATE([Unfilled Hours], Months12) - [Scenario Unfilled Hours]
+RETURN DIVIDE(CALCULATE([Worked Hours], Months12) + Filled, Required)
+
+// Support | Last day with recorded shifts.
+[Last Actual Date] =
+CALCULATE(MAX('Shift Posts'[Shift Date]), REMOVEFILTERS())
+
+// Support | Font colour for coverage.
+[Coverage Colour] =
+IF([Coverage %] >= LOOKUPVALUE('KPI Target'[Target], 'KPI Target'[KPI], "coverage"), "#2F7A43", "#B42318")
+
+// Support | Font colour for budget variance. Within 1% is neutral.
+[Variance Colour] =
+SWITCH(TRUE(), [Budget Variance %] > 0.01, "#B42318", [Budget Variance %] < -0.01, "#2F7A43", "#1D2126")
+
+// Support | Subtitle text.
+[Report Period] =
+"Actuals to " & FORMAT([Last Actual Date], "d mmmm yyyy") & ". Synthetic data."

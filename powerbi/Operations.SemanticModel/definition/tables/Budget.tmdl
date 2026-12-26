@@ -1,0 +1,53 @@
+table Budget
+	lineageTag: 1d913d8c-b5d7-5720-80b2-90ef2aae1bdb
+
+	column 'Month Start'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: fe0d6b98-cad4-5ac0-bdec-2b4b308f27b9
+		summarizeBy: none
+		sourceColumn: Month Start
+
+		annotation SummarizationSetBy = User
+
+	column 'Site ID'
+		dataType: string
+		isHidden
+		lineageTag: 09c353f2-8116-551a-9703-8de3e4bfca3b
+		summarizeBy: none
+		sourceColumn: Site ID
+
+		annotation SummarizationSetBy = User
+
+	column 'Account ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7ceabd78-e45c-5dfd-83b9-aac50ff0ed79
+		summarizeBy: none
+		sourceColumn: Account ID
+
+		annotation SummarizationSetBy = User
+
+	column Amount
+		dataType: double
+		isHidden
+		lineageTag: 54ff84fc-f08f-5bd1-9756-6476515e03b9
+		summarizeBy: none
+		sourceColumn: Amount
+
+		annotation SummarizationSetBy = User
+
+	partition Budget = m
+		mode: import
+		source =
+				let
+				    Source = LoadCsv("fact_budget", {
+				        {"month_start", "Month Start", type date},
+				        {"site_id", "Site ID", type text},
+				        {"account_id", "Account ID", Int64.Type},
+				        {"amount", "Amount", type number}
+				    })
+				in
+				    Source

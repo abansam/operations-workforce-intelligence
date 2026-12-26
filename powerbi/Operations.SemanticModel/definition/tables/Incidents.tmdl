@@ -1,0 +1,113 @@
+table Incidents
+	lineageTag: f35955b6-31ab-5d3c-9196-586d4e059578
+
+	column 'Incident ID'
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: b2ff8426-33cb-5bd9-a884-f80efd49cd9b
+		summarizeBy: none
+		sourceColumn: Incident ID
+
+		annotation SummarizationSetBy = User
+
+	column 'Shift Date'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: b0ebc6b5-1fc1-53bb-bfc9-8b87269cbe68
+		summarizeBy: none
+		sourceColumn: Shift Date
+
+		annotation SummarizationSetBy = User
+
+	column 'Site ID'
+		dataType: string
+		isHidden
+		lineageTag: 13589d20-fe67-5815-9df9-6f9f9205c0ef
+		summarizeBy: none
+		sourceColumn: Site ID
+
+		annotation SummarizationSetBy = User
+
+	column 'Shift Code'
+		dataType: string
+		isHidden
+		lineageTag: 1f9abc17-bcbe-5e70-b38f-8db0a7558a16
+		summarizeBy: none
+		sourceColumn: Shift Code
+
+		annotation SummarizationSetBy = User
+
+	column 'Reported At'
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: 99a38be7-03f6-53d4-b634-7bdd9b02acda
+		summarizeBy: none
+		sourceColumn: Reported At
+
+		annotation SummarizationSetBy = User
+
+	column 'Reported Hour'
+		dataType: int64
+		formatString: 0
+		lineageTag: c02d825e-a568-5a48-af86-041d39e9f12b
+		summarizeBy: none
+		sourceColumn: Reported Hour
+
+		annotation SummarizationSetBy = User
+
+	column Category
+		dataType: string
+		lineageTag: 83fadcac-82df-5d45-a1b9-6dd807a74003
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = User
+
+	column Severity
+		dataType: string
+		lineageTag: 195d7589-3e0a-5ac0-9caf-d3a3ebfb14bb
+		summarizeBy: none
+		sourceColumn: Severity
+
+		annotation SummarizationSetBy = User
+
+	column Minutes
+		dataType: double
+		isHidden
+		lineageTag: b202571b-0a7c-5e94-b516-98b629f67a31
+		summarizeBy: none
+		sourceColumn: Minutes
+
+		annotation SummarizationSetBy = User
+
+	column 'Within Target'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fcd4ca98-5825-581c-ac5d-87bdd6e3e356
+		summarizeBy: none
+		sourceColumn: Within Target
+
+		annotation SummarizationSetBy = User
+
+	partition Incidents = m
+		mode: import
+		source =
+				let
+				    Source = LoadCsv("fact_incident", {
+				        {"incident_id", "Incident ID", Int64.Type},
+				        {"shift_date", "Shift Date", type date},
+				        {"site_id", "Site ID", type text},
+				        {"shift_code", "Shift Code", type text},
+				        {"reported_at", "Reported At", type datetime},
+				        {"reported_hour", "Reported Hour", Int64.Type},
+				        {"category", "Category", type text},
+				        {"severity", "Severity", type text},
+				        {"response_minutes", "Minutes", type number},
+				        {"within_target", "Within Target", Int64.Type}
+				    })
+				in
+				    Source

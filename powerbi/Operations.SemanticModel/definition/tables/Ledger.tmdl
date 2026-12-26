@@ -1,0 +1,53 @@
+table Ledger
+	lineageTag: 1f5f70bf-069a-5d5a-bcdb-23bb72c4f557
+
+	column 'Month Start'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 556e8ccd-2997-5d9f-8867-0dcc1f1f722e
+		summarizeBy: none
+		sourceColumn: Month Start
+
+		annotation SummarizationSetBy = User
+
+	column 'Site ID'
+		dataType: string
+		isHidden
+		lineageTag: f4f052e0-de60-50cb-a568-2a6b1558611f
+		summarizeBy: none
+		sourceColumn: Site ID
+
+		annotation SummarizationSetBy = User
+
+	column 'Account ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: af647b97-1359-5fd8-bcb6-c550fcde583c
+		summarizeBy: none
+		sourceColumn: Account ID
+
+		annotation SummarizationSetBy = User
+
+	column Amount
+		dataType: double
+		isHidden
+		lineageTag: 0037f3c3-96c0-5e03-b8fc-e4712241f94d
+		summarizeBy: none
+		sourceColumn: Amount
+
+		annotation SummarizationSetBy = User
+
+	partition Ledger = m
+		mode: import
+		source =
+				let
+				    Source = LoadCsv("fact_ledger", {
+				        {"month_start", "Month Start", type date},
+				        {"site_id", "Site ID", type text},
+				        {"account_id", "Account ID", Int64.Type},
+				        {"amount", "Amount", type number}
+				    })
+				in
+				    Source

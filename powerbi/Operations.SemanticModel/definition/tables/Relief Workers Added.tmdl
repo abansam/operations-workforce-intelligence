@@ -1,0 +1,24 @@
+/// What-if parameter.
+table 'Relief Workers Added'
+	lineageTag: f21634a7-f59f-5c9c-9ff9-92e63f8eda08
+
+	measure 'Relief Workers Added Value' = SELECTEDVALUE('Relief Workers Added'[Relief Workers Added], 0)
+		formatString: 0
+		lineageTag: 35f6a143-43a9-5778-8304-45931e666432
+
+	column 'Relief Workers Added'
+		formatString: 0
+		lineageTag: 1dfb8864-75de-5161-9a8a-91184dcfc4b2
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Relief Workers Added' = calculated
+		mode: import
+		source = GENERATESERIES(0, 24, 1)

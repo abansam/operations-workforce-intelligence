@@ -1,0 +1,121 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "5b4e1674be0f29758e4f",
+  "position": {
+    "x": 646,
+    "y": 334,
+    "z": 8000,
+    "height": 366,
+    "width": 610,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Department"
+                    }
+                  },
+                  "Property": "Staff Group"
+                }
+              },
+              "queryRef": "Department.Staff Group",
+              "nativeQueryRef": "Staff Group",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Baseline Overtime Hours"
+                }
+              },
+              "queryRef": "Key Measures.Baseline Overtime Hours",
+              "nativeQueryRef": "Baseline Overtime Hours"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Scenario Overtime Hours"
+                }
+              },
+              "queryRef": "Key Measures.Scenario Overtime Hours",
+              "nativeQueryRef": "Scenario Overtime Hours"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Scenario Unfilled Hours"
+                }
+              },
+              "queryRef": "Key Measures.Scenario Unfilled Hours",
+              "nativeQueryRef": "Scenario Unfilled Hours"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Key Measures"
+                    }
+                  },
+                  "Property": "Scenario Staffing Change"
+                }
+              },
+              "queryRef": "Key Measures.Scenario Staffing Change",
+              "nativeQueryRef": "Scenario Staffing Change"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Effect by staff group'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

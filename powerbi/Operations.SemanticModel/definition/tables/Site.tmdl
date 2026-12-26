@@ -1,0 +1,60 @@
+table Site
+	lineageTag: 3339135b-0245-52b9-bff8-98003d619971
+
+	column 'Site ID'
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: 1e0d524d-4236-54b5-a9d9-f1eb529257e6
+		summarizeBy: none
+		sourceColumn: Site ID
+
+		annotation SummarizationSetBy = User
+
+	column Site
+		dataType: string
+		lineageTag: e63fcd47-5674-52a2-a069-55de58b4258f
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = User
+
+	column Region
+		dataType: string
+		lineageTag: b4d2e3b3-951a-5ef2-8e9d-4e54aec1d829
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = User
+
+	column 'Base Beds'
+		dataType: int64
+		formatString: 0
+		lineageTag: 26b100ad-58d8-5d6f-b956-8536db159e46
+		summarizeBy: none
+		sourceColumn: Base Beds
+
+		annotation SummarizationSetBy = User
+
+	column 'Posts per Day'
+		dataType: int64
+		formatString: 0
+		lineageTag: cf4e131c-66d3-54cf-a4d8-5fb353fda15e
+		summarizeBy: none
+		sourceColumn: Posts per Day
+
+		annotation SummarizationSetBy = User
+
+	partition Site = m
+		mode: import
+		source =
+				let
+				    Source = LoadCsv("dim_site", {
+				        {"site_id", "Site ID", type text},
+				        {"site_name", "Site", type text},
+				        {"region", "Region", type text},
+				        {"base_beds", "Base Beds", Int64.Type},
+				        {"posts_per_day", "Posts per Day", Int64.Type}
+				    })
+				in
+				    Source

@@ -1,0 +1,58 @@
+{
+  "name": "LarkfieldOperations-3f7a21c4.json",
+  "dataColors": [
+    "#3A424D",
+    "#2F7FC1",
+    "#C98500",
+    "#8A63D2",
+    "#B42318",
+    "#A9AFB8",
+    "#2F7A43",
+    "#5F6771"
+  ],
+  "foreground": "#1D2126",
+  "background": "#FFFFFF",
+  "tableAccent": "#1D2126",
+  "good": "#2F7A43",
+  "bad": "#B42318",
+  "neutral": "#5F6771",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11,
+      "color": "#1D2126"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 9,
+      "color": "#5F6771"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 22,
+      "color": "#1D2126"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

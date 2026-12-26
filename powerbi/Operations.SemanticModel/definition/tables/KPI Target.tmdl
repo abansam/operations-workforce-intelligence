@@ -1,0 +1,30 @@
+table 'KPI Target'
+	lineageTag: bf0eb879-e165-56c0-89c2-67dc6511ea69
+
+	column KPI
+		dataType: string
+		isKey
+		lineageTag: 0d92de98-4d36-5643-a817-2c0f4d029cad
+		summarizeBy: none
+		sourceColumn: KPI
+
+		annotation SummarizationSetBy = User
+
+	column Target
+		dataType: double
+		lineageTag: 6ea7176d-34f0-5e92-9131-e1a7a8f20f81
+		summarizeBy: none
+		sourceColumn: Target
+
+		annotation SummarizationSetBy = User
+
+	partition 'KPI Target' = m
+		mode: import
+		source =
+				let
+				    Source = LoadCsv("dim_kpi_target", {
+				        {"kpi_id", "KPI", type text},
+				        {"target_value", "Target", type number}
+				    })
+				in
+				    Source

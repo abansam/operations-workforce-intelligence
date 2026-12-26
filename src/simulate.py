@@ -296,7 +296,7 @@ def dimensions():
     sites = pd.DataFrame([dict(site_id=s["id"], site_name=s["name"], region=s["region"], base_beds=s["beds"], posts_per_day=len(posts(s))) for s in A["sites"]])
     return dict(
         dim_date=dates, dim_site=sites,
-        dim_department=pd.DataFrame([dict(department_id=d["id"], department_name=d["name"], position_title=d["position"]) for d in A["departments"]]),
+        dim_department=pd.DataFrame([dict(department_id=d["id"], department_name=d["name"], position_title=d["position"], staff_group="Supervisors" if d["id"] == "SUP" else "Frontline") for d in A["departments"]]),
         dim_shift=pd.DataFrame([("D", "Day", "07:00", "19:00", H, 0.0), ("N", "Night", "19:00", "07:00", H, A["night_premium_per_hour"])],
                                columns=["shift_code", "shift_name", "start_time", "end_time", "paid_hours", "premium_per_hour"]),
         dim_account=pd.DataFrame(ACCOUNTS, columns=["account_id", "account_name", "account_group"]),

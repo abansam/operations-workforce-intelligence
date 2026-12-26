@@ -1,0 +1,28 @@
+model Model
+	culture: en-CA
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-CA
+
+	annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table Date
+ref table Site
+ref table Department
+ref table Shift
+ref table Account
+ref table 'Gap Reason'
+ref table 'Coverage Source'
+ref table Employee
+ref table 'Pay Rate'
+ref table 'KPI Target'
+ref table 'Shift Posts'
+ref table 'Daily Service'
+ref table Incidents
+ref table Ledger
+ref table Budget
+ref table 'Service Plan'
+ref table 'Relief Workers Added'
+ref table 'Vacancy Reduction'
+ref table 'Absence Reduction'
+ref table 'Key Measures'

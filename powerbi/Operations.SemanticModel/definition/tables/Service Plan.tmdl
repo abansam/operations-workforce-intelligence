@@ -1,0 +1,43 @@
+table 'Service Plan'
+	lineageTag: 84518ec4-3abf-5577-a785-99ce0636fdad
+
+	column 'Month Start'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 0fe39283-8545-51b7-8f86-9844e336a815
+		summarizeBy: none
+		sourceColumn: Month Start
+
+		annotation SummarizationSetBy = User
+
+	column 'Site ID'
+		dataType: string
+		isHidden
+		lineageTag: 8a5e8cbb-c96e-5cf9-a1dc-b48466b3e1ab
+		summarizeBy: none
+		sourceColumn: Site ID
+
+		annotation SummarizationSetBy = User
+
+	column 'Planned Nights'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 63af1d32-5f19-5bf6-be9d-bade55852952
+		summarizeBy: none
+		sourceColumn: Planned Nights
+
+		annotation SummarizationSetBy = User
+
+	partition 'Service Plan' = m
+		mode: import
+		source =
+				let
+				    Source = LoadCsv("fact_service_plan", {
+				        {"month_start", "Month Start", type date},
+				        {"site_id", "Site ID", type text},
+				        {"planned_bed_nights", "Planned Nights", Int64.Type}
+				    })
+				in
+				    Source

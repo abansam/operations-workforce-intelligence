@@ -613,6 +613,13 @@ def cache_values(path):
                         return f'<c{attrs} t="e"><f>{formula}</f><v>{v}</v></c>'
                     return f'<c{attrs} t="str"><f>{formula}</f><v>{v.replace("&", "&amp;").replace("<", "&lt;")}</v></c>'
                 data = re.sub(r"<c((?:\s+\w+=\"[^\"]*\")+)><f>(.*?)</f><v\s*(?:/>|></v>)</c>", fill, data.decode(), flags=re.S).encode()
+            # Two openpyxl habits that the Open XML SDK validator rejects.
+            if item.filename.startswith("xl/pivotTables/pivotTable"):
+                data = re.sub(rb'\s+\w+:id="[^"]*"', b"", data)
+            if item.filename == "xl/styles.xml":
+                order = ["b", "i", "sz", "color", "name", "family", "scheme"]
+                tag = lambda x: order.index(re.match(r"<(\w+)", x)[1])
+                data = re.sub(r"(<font>)(.*?)(</font>)", lambda f: f[1] + "".join(sorted(re.findall(r"<\w+[^>]*/>", f[2]), key=tag)) + f[3], data.decode(), flags=re.S).encode()
             zout.writestr(item, data)
     shutil.move(tmp, path)
     return errors

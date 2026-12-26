@@ -1,0 +1,28 @@
+// Paste into DAX query view, run, and compare with expected_values.csv.
+EVALUATE
+SUMMARIZECOLUMNS(
+    'Site'[Site],
+    TREATAS({"FY2027"}, 'Date'[Fiscal Label]),
+    "Operating Cost", [Operating Cost],
+    "Budget", [Budget],
+    "Coverage %", [Coverage %],
+    "Overtime Share", [Overtime Share],
+    "Overtime Cost", [Overtime Cost],
+    "Absence Rate", [Absence Rate],
+    "Vacancy Rate", [Vacancy Rate],
+    "Occupancy", [Occupancy],
+    "Cost per Bed Night", [Cost per Bed Night],
+    "Response in Target", [Response in Target],
+    "Value Not Worked", [Value Not Worked],
+    "Operating Cost PY", [Operating Cost PY]
+)
+ORDER BY 'Site'[Site]
+
+// Scenario check: relief +12, vacancy -40%, absence -10%
+EVALUATE
+CALCULATETABLE(
+    ROW("Staffing change", [Scenario Staffing Change], "Overtime hours", [Scenario Overtime Hours], "Unfilled hours", [Scenario Unfilled Hours], "Coverage", [Scenario Coverage]),
+    TREATAS({12}, 'Relief Workers Added'[Relief Workers Added]),
+    TREATAS({0.4}, 'Vacancy Reduction'[Vacancy Reduction]),
+    TREATAS({0.1}, 'Absence Reduction'[Absence Reduction])
+)

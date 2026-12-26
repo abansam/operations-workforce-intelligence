@@ -1,0 +1,43 @@
+table 'Coverage Source'
+	lineageTag: 5a96a202-1df9-5ddc-a127-85cd3fb770be
+
+	column 'Coverage Source ID'
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: ce5d86eb-9efc-5173-ba72-ffe66a6131d1
+		summarizeBy: none
+		sourceColumn: Coverage Source ID
+
+		annotation SummarizationSetBy = User
+
+	column 'Covered By'
+		dataType: string
+		lineageTag: 2c108d5a-8ec3-55d3-b715-adcd65bbfb7b
+		summarizeBy: none
+		sourceColumn: Covered By
+		sortByColumn: 'Sort Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Sort Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fdace410-2559-52e8-825a-53cedb0449df
+		summarizeBy: none
+		sourceColumn: Sort Order
+
+		annotation SummarizationSetBy = User
+
+	partition 'Coverage Source' = m
+		mode: import
+		source =
+				let
+				    Source = LoadCsv("dim_coverage_source", {
+				        {"coverage_source", "Coverage Source ID", type text},
+				        {"source_name", "Covered By", type text},
+				        {"sort_order", "Sort Order", Int64.Type}
+				    })
+				in
+				    Source

@@ -1,0 +1,24 @@
+/// What-if parameter.
+table 'Vacancy Reduction'
+	lineageTag: 6535e2cd-075a-56bd-b3e0-dfaf6352b5ec
+
+	measure 'Vacancy Reduction Value' = SELECTEDVALUE('Vacancy Reduction'[Vacancy Reduction], 0)
+		formatString: 0%
+		lineageTag: 7cbe99ca-37ac-5997-b2d0-f6f2a87a162b
+
+	column 'Vacancy Reduction'
+		formatString: 0%
+		lineageTag: a317a8c0-7418-5437-b780-cbd683feb59b
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+	partition 'Vacancy Reduction' = calculated
+		mode: import
+		source = GENERATESERIES(0, 1, 0.05)

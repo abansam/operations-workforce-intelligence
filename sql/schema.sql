@@ -9,7 +9,8 @@ CREATE TABLE dim_date (
 CREATE TABLE dim_site (
   site_id TEXT PRIMARY KEY, site_name TEXT NOT NULL UNIQUE, region TEXT NOT NULL,
   base_beds INTEGER NOT NULL CHECK (base_beds > 0), posts_per_day INTEGER NOT NULL);
-CREATE TABLE dim_department (department_id TEXT PRIMARY KEY, department_name TEXT NOT NULL, position_title TEXT NOT NULL);
+CREATE TABLE dim_department (department_id TEXT PRIMARY KEY, department_name TEXT NOT NULL, position_title TEXT NOT NULL,
+  staff_group TEXT NOT NULL CHECK (staff_group IN ('Frontline', 'Supervisors')));
 CREATE TABLE dim_shift (
   shift_code TEXT PRIMARY KEY, shift_name TEXT NOT NULL, start_time TEXT NOT NULL, end_time TEXT NOT NULL,
   paid_hours REAL NOT NULL, premium_per_hour REAL NOT NULL);

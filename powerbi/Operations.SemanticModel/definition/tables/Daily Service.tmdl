@@ -1,0 +1,65 @@
+table 'Daily Service'
+	lineageTag: 310f582d-a57b-5905-b1a4-dd913c971e5e
+
+	column 'Service Date'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 038f2d3d-779b-530a-a7b9-43fc78aef565
+		summarizeBy: none
+		sourceColumn: Service Date
+
+		annotation SummarizationSetBy = User
+
+	column 'Site ID'
+		dataType: string
+		isHidden
+		lineageTag: 544ecfdd-9265-53ba-aa95-708a9ee088f2
+		summarizeBy: none
+		sourceColumn: Site ID
+
+		annotation SummarizationSetBy = User
+
+	column Beds
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f9f4f170-2238-5a71-951a-15b28f25384b
+		summarizeBy: none
+		sourceColumn: Beds
+
+		annotation SummarizationSetBy = User
+
+	column Nights
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1b750d37-6d96-5560-a962-2ffb299f7838
+		summarizeBy: none
+		sourceColumn: Nights
+
+		annotation SummarizationSetBy = User
+
+	column Unmet
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 419dac05-b7ae-55a6-8e82-b9f3df8d7cbb
+		summarizeBy: none
+		sourceColumn: Unmet
+
+		annotation SummarizationSetBy = User
+
+	partition 'Daily Service' = m
+		mode: import
+		source =
+				let
+				    Source = LoadCsv("fact_daily_service", {
+				        {"service_date", "Service Date", type date},
+				        {"site_id", "Site ID", type text},
+				        {"beds_available", "Beds", Int64.Type},
+				        {"bed_nights", "Nights", Int64.Type},
+				        {"unmet_requests", "Unmet", Int64.Type}
+				    })
+				in
+				    Source

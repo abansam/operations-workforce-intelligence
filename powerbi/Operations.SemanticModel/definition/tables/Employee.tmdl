@@ -1,0 +1,70 @@
+table Employee
+	lineageTag: a89a1fec-0553-5ba3-9a9a-78e4bdea6af6
+
+	column 'Employee ID'
+		dataType: string
+		isKey
+		lineageTag: dd800f65-6a92-541e-a053-4ff2c9387cfa
+		summarizeBy: none
+		sourceColumn: Employee ID
+
+		annotation SummarizationSetBy = User
+
+	column 'Home Site ID'
+		dataType: string
+		isHidden
+		lineageTag: 2e6be69f-c7d3-5eff-91ea-425059d078e0
+		summarizeBy: none
+		sourceColumn: Home Site ID
+
+		annotation SummarizationSetBy = User
+
+	column 'Home Department ID'
+		dataType: string
+		isHidden
+		lineageTag: 785cd504-587c-56dd-a596-fa2285b4c4c7
+		summarizeBy: none
+		sourceColumn: Home Department ID
+
+		annotation SummarizationSetBy = User
+
+	column 'Employment Type'
+		dataType: string
+		lineageTag: e51ed789-d237-5a34-be50-3a03df8a6e41
+		summarizeBy: none
+		sourceColumn: Employment Type
+
+		annotation SummarizationSetBy = User
+
+	column 'Hire Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: c3aaf82b-ffff-5dfe-914f-0b8629bfa3ca
+		summarizeBy: none
+		sourceColumn: Hire Date
+
+		annotation SummarizationSetBy = User
+
+	column 'End Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: a046e8dc-8005-5573-a9fb-2bc0a3d443b9
+		summarizeBy: none
+		sourceColumn: End Date
+
+		annotation SummarizationSetBy = User
+
+	partition Employee = m
+		mode: import
+		source =
+				let
+				    Source = LoadCsv("dim_employee", {
+				        {"employee_id", "Employee ID", type text},
+				        {"site_id", "Home Site ID", type text},
+				        {"department_id", "Home Department ID", type text},
+				        {"employment_type", "Employment Type", type text},
+				        {"hire_date", "Hire Date", type date},
+				        {"end_date", "End Date", type date}
+				    })
+				in
+				    Source

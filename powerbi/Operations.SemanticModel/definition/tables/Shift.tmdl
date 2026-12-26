@@ -1,0 +1,49 @@
+table Shift
+	lineageTag: 9ae0822b-d3da-5fe9-9288-a57dd06e20be
+
+	column 'Shift Code'
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: bf8a15b0-6ef4-5f59-87ca-886c27d6041a
+		summarizeBy: none
+		sourceColumn: Shift Code
+
+		annotation SummarizationSetBy = User
+
+	column Shift
+		dataType: string
+		lineageTag: 008b6fcd-6334-5b96-a0fe-dfe3bc3450c9
+		summarizeBy: none
+		sourceColumn: Shift
+
+		annotation SummarizationSetBy = User
+
+	column Start
+		dataType: string
+		lineageTag: 33f9ac80-c21d-58d0-aaa2-e9b75b09ba7d
+		summarizeBy: none
+		sourceColumn: Start
+
+		annotation SummarizationSetBy = User
+
+	column End
+		dataType: string
+		lineageTag: c8b611e7-a1ed-569e-998b-4ff27cde6ddd
+		summarizeBy: none
+		sourceColumn: End
+
+		annotation SummarizationSetBy = User
+
+	partition Shift = m
+		mode: import
+		source =
+				let
+				    Source = LoadCsv("dim_shift", {
+				        {"shift_code", "Shift Code", type text},
+				        {"shift_name", "Shift", type text},
+				        {"start_time", "Start", type text},
+				        {"end_time", "End", type text}
+				    })
+				in
+				    Source

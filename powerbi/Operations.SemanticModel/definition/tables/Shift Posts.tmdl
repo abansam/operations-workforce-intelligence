@@ -1,0 +1,204 @@
+table 'Shift Posts'
+	lineageTag: 6965925a-b6df-5179-ae00-adc34d6c5aff
+
+	column 'Shift ID'
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 45f588ac-b3e8-56bb-b63d-a50b05373af9
+		summarizeBy: none
+		sourceColumn: Shift ID
+
+		annotation SummarizationSetBy = User
+
+	column 'Shift Date'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 33fd6093-b1ca-565c-89b8-9fb4c18c57dc
+		summarizeBy: none
+		sourceColumn: Shift Date
+
+		annotation SummarizationSetBy = User
+
+	column 'Site ID'
+		dataType: string
+		isHidden
+		lineageTag: 839fc46b-8de9-59f1-9851-d715cc7b7663
+		summarizeBy: none
+		sourceColumn: Site ID
+
+		annotation SummarizationSetBy = User
+
+	column 'Shift Code'
+		dataType: string
+		isHidden
+		lineageTag: 7ae2e9b4-15dc-597c-adba-d0e43fc94f6d
+		summarizeBy: none
+		sourceColumn: Shift Code
+
+		annotation SummarizationSetBy = User
+
+	column 'Department ID'
+		dataType: string
+		isHidden
+		lineageTag: 62eec156-056f-50a0-a245-ba17472ba04d
+		summarizeBy: none
+		sourceColumn: Department ID
+
+		annotation SummarizationSetBy = User
+
+	column 'Scheduled Employee ID'
+		dataType: string
+		isHidden
+		lineageTag: 55127917-665e-54e1-85c1-57cea6b1a0fc
+		summarizeBy: none
+		sourceColumn: Scheduled Employee ID
+
+		annotation SummarizationSetBy = User
+
+	column 'Gap Reason ID'
+		dataType: string
+		isHidden
+		lineageTag: 8ccb3f5b-ab71-551c-a2bb-cbdfd25562e0
+		summarizeBy: none
+		sourceColumn: Gap Reason ID
+
+		annotation SummarizationSetBy = User
+
+	column 'Coverage Source ID'
+		dataType: string
+		isHidden
+		lineageTag: 776bd5a3-655c-5757-9430-197eb2fa630d
+		summarizeBy: none
+		sourceColumn: Coverage Source ID
+
+		annotation SummarizationSetBy = User
+
+	column 'Worked Employee ID'
+		dataType: string
+		isHidden
+		lineageTag: 543984db-d940-57bc-8255-c091840324df
+		summarizeBy: none
+		sourceColumn: Worked Employee ID
+
+		annotation SummarizationSetBy = User
+
+	column Required
+		dataType: double
+		isHidden
+		lineageTag: 5dac3270-3de8-5ace-b065-49168f66cb15
+		summarizeBy: none
+		sourceColumn: Required
+
+		annotation SummarizationSetBy = User
+
+	column Scheduled
+		dataType: double
+		isHidden
+		lineageTag: f7c22b47-3f6b-5de9-afe4-1a0cee3c342b
+		summarizeBy: none
+		sourceColumn: Scheduled
+
+		annotation SummarizationSetBy = User
+
+	column Worked
+		dataType: double
+		isHidden
+		lineageTag: aef39a72-d768-566c-bad0-c8513411c733
+		summarizeBy: none
+		sourceColumn: Worked
+
+		annotation SummarizationSetBy = User
+
+	column 'Regular Cost'
+		dataType: double
+		isHidden
+		lineageTag: e765d49e-b6b5-553e-a6bb-dcf2a2c00677
+		summarizeBy: none
+		sourceColumn: Regular Cost
+
+		annotation SummarizationSetBy = User
+
+	column 'Leave Cost'
+		dataType: double
+		isHidden
+		lineageTag: cfe57af1-c4bd-5ef9-b0db-87f8a98361fb
+		summarizeBy: none
+		sourceColumn: Leave Cost
+
+		annotation SummarizationSetBy = User
+
+	column 'Relief Cost'
+		dataType: double
+		isHidden
+		lineageTag: 5564c85d-f3d8-5435-b4c8-86101a718ed8
+		summarizeBy: none
+		sourceColumn: Relief Cost
+
+		annotation SummarizationSetBy = User
+
+	column 'Overtime Pay'
+		dataType: double
+		isHidden
+		lineageTag: a99a13c5-c9b0-50b8-a23f-030ac5cad6a4
+		summarizeBy: none
+		sourceColumn: Overtime Pay
+
+		annotation SummarizationSetBy = User
+
+	column 'Agency Cost'
+		dataType: double
+		isHidden
+		lineageTag: e18793dd-f7ed-5ac9-8f5e-7488e477c8e3
+		summarizeBy: none
+		sourceColumn: Agency Cost
+
+		annotation SummarizationSetBy = User
+
+	column 'Premium Cost'
+		dataType: double
+		isHidden
+		lineageTag: 3324981c-f761-5330-92a8-51c7d9a5dafb
+		summarizeBy: none
+		sourceColumn: Premium Cost
+
+		annotation SummarizationSetBy = User
+
+	column 'Benefits Cost'
+		dataType: double
+		isHidden
+		lineageTag: 574d056f-4cc9-59c6-8772-ddfecceae405
+		summarizeBy: none
+		sourceColumn: Benefits Cost
+
+		annotation SummarizationSetBy = User
+
+	partition 'Shift Posts' = m
+		mode: import
+		source =
+				let
+				    Source = LoadCsv("fact_shift", {
+				        {"shift_id", "Shift ID", Int64.Type},
+				        {"shift_date", "Shift Date", type date},
+				        {"site_id", "Site ID", type text},
+				        {"shift_code", "Shift Code", type text},
+				        {"department_id", "Department ID", type text},
+				        {"scheduled_employee_id", "Scheduled Employee ID", type text},
+				        {"gap_reason", "Gap Reason ID", type text},
+				        {"coverage_source", "Coverage Source ID", type text},
+				        {"worked_employee_id", "Worked Employee ID", type text},
+				        {"required_hours", "Required", type number},
+				        {"scheduled_hours", "Scheduled", type number},
+				        {"worked_hours", "Worked", type number},
+				        {"regular_cost", "Regular Cost", type number},
+				        {"leave_cost", "Leave Cost", type number},
+				        {"relief_cost", "Relief Cost", type number},
+				        {"overtime_cost", "Overtime Pay", type number},
+				        {"agency_cost", "Agency Cost", type number},
+				        {"premium_cost", "Premium Cost", type number},
+				        {"benefits_cost", "Benefits Cost", type number}
+				    })
+				in
+				    Source

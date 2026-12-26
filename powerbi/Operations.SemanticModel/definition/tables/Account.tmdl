@@ -1,0 +1,42 @@
+table Account
+	lineageTag: 737642da-00d6-54ff-bab3-944237169a54
+
+	column 'Account ID'
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 312db698-69a9-5f8a-8946-5f7a12e5b7ca
+		summarizeBy: none
+		sourceColumn: Account ID
+
+		annotation SummarizationSetBy = User
+
+	column Account
+		dataType: string
+		lineageTag: 1747c9f9-3442-599a-8565-7d6a86608a01
+		summarizeBy: none
+		sourceColumn: Account
+		sortByColumn: 'Account ID'
+
+		annotation SummarizationSetBy = User
+
+	column 'Account Group'
+		dataType: string
+		lineageTag: 2f4c6e02-3acf-537e-a0bb-e05ab8266788
+		summarizeBy: none
+		sourceColumn: Account Group
+
+		annotation SummarizationSetBy = User
+
+	partition Account = m
+		mode: import
+		source =
+				let
+				    Source = LoadCsv("dim_account", {
+				        {"account_id", "Account ID", Int64.Type},
+				        {"account_name", "Account", type text},
+				        {"account_group", "Account Group", type text}
+				    })
+				in
+				    Source

@@ -1,0 +1,151 @@
+table Date
+	lineageTag: 8fbe9367-b93b-53cc-a8d7-39ac09ff58da
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: e91d6301-1837-596e-ac21-5b5414ed848a
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = User
+
+	column Month
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: f20f5db4-c5da-5035-b2f2-6ea9a268c97f
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = User
+
+	column 'Month Label'
+		dataType: string
+		lineageTag: 2d06c4e9-08a6-5347-b944-18bea283a7a9
+		summarizeBy: none
+		sourceColumn: Month Label
+		sortByColumn: Month
+
+		annotation SummarizationSetBy = User
+
+	column 'Calendar Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: 286e8c23-1719-5172-95bb-e2cda924fe69
+		summarizeBy: none
+		sourceColumn: Calendar Year
+
+		annotation SummarizationSetBy = User
+
+	column 'Month Number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8e3e242b-b3f1-5da2-bf9f-78f5f8cfdbdb
+		summarizeBy: none
+		sourceColumn: Month Number
+
+		annotation SummarizationSetBy = User
+
+	column 'Fiscal Year'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 09a32e80-ca3f-5c79-baf2-f39d1e3297ed
+		summarizeBy: none
+		sourceColumn: Fiscal Year
+
+		annotation SummarizationSetBy = User
+
+	column 'Fiscal Label'
+		dataType: string
+		lineageTag: 26275bf3-5514-57c5-a964-fdf1f71ba5aa
+		summarizeBy: none
+		sourceColumn: Fiscal Label
+		sortByColumn: 'Fiscal Year'
+
+		annotation SummarizationSetBy = User
+
+	column 'Fiscal Month'
+		dataType: int64
+		formatString: 0
+		lineageTag: 89849623-2e91-58a2-83dc-1a08c4622df8
+		summarizeBy: none
+		sourceColumn: Fiscal Month
+
+		annotation SummarizationSetBy = User
+
+	column 'Fiscal Quarter'
+		dataType: string
+		lineageTag: 4b357b31-e3ca-5662-853f-d0dea2fdea1d
+		summarizeBy: none
+		sourceColumn: Fiscal Quarter
+
+		annotation SummarizationSetBy = User
+
+	column 'Weekday Number'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 76e33748-5332-58e9-9758-de852c7b9217
+		summarizeBy: none
+		sourceColumn: Weekday Number
+
+		annotation SummarizationSetBy = User
+
+	column Weekday
+		dataType: string
+		lineageTag: bf5a835e-1120-5e3a-9c8d-06a4110652da
+		summarizeBy: none
+		sourceColumn: Weekday
+		sortByColumn: 'Weekday Number'
+
+		annotation SummarizationSetBy = User
+
+	column 'Is Actual'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ccd8d79c-32e5-5f01-a445-290882dcc6c3
+		summarizeBy: none
+		sourceColumn: Is Actual
+
+		annotation SummarizationSetBy = User
+
+	hierarchy 'Fiscal Calendar'
+		lineageTag: cbfc4a23-9ee4-5925-83e1-6e9134d5c682
+
+		level 'Fiscal Label'
+			lineageTag: 06a5e0c6-f268-5855-84bd-26a0ddf68cdf
+			column: 'Fiscal Label'
+
+		level 'Fiscal Quarter'
+			lineageTag: 0cd67306-4732-5108-b83e-617c086f3ae9
+			column: 'Fiscal Quarter'
+
+		level 'Month Label'
+			lineageTag: 73f9118e-ece3-5db0-8bb5-aadd00b76a7f
+			column: 'Month Label'
+
+	partition Date = m
+		mode: import
+		source =
+				let
+				    Source = LoadCsv("dim_date", {
+				        {"date_key", "Date", type date},
+				        {"month_start", "Month", type date},
+				        {"month_label", "Month Label", type text},
+				        {"calendar_year", "Calendar Year", Int64.Type},
+				        {"month_no", "Month Number", Int64.Type},
+				        {"fiscal_year", "Fiscal Year", Int64.Type},
+				        {"fiscal_label", "Fiscal Label", type text},
+				        {"fiscal_month", "Fiscal Month", Int64.Type},
+				        {"fiscal_quarter", "Fiscal Quarter", type text},
+				        {"weekday_no", "Weekday Number", Int64.Type},
+				        {"weekday_name", "Weekday", type text},
+				        {"is_actual", "Is Actual", Int64.Type}
+				    })
+				in
+				    Source

@@ -1,0 +1,18 @@
+/// Address of the CSV folder. Point this at a local web server to test before publishing.
+expression DataRoot = "https://raw.githubusercontent.com/abansam/operations-workforce-intelligence/main/data/" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: f7dc6546-b5c1-55f3-9904-9b57ddf56974
+
+/// Load, type and rename one CSV.
+expression LoadCsv =
+		(file as text, columns as list) as table =>
+		let
+		    // DataRoot stays the static base address so scheduled refresh can validate the source.
+		    Raw = Csv.Document(Web.Contents(DataRoot, [RelativePath = file & ".csv"]), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		    Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars = true]),
+		    Selected = Table.SelectColumns(Headers, List.Transform(columns, each _{0})),
+		    Blanks = Table.ReplaceValue(Selected, "", null, Replacer.ReplaceValue, Table.ColumnNames(Selected)),
+		    Typed = Table.TransformColumnTypes(Blanks, List.Transform(columns, each {_{0}, _{2}}), "en-CA"),
+		    Renamed = Table.RenameColumns(Typed, List.Transform(columns, each {_{0}, _{1}}))
+		in
+		    Renamed
+	lineageTag: 28209a9d-2b15-5df6-a6fa-40ddd1a5a82a

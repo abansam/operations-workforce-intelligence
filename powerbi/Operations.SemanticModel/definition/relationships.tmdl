@@ -1,0 +1,84 @@
+relationship c6df3e86-9092-5bdf-857c-6f1258b10de1
+	fromColumn: 'Shift Posts'.'Shift Date'
+	toColumn: Date.Date
+
+relationship bfcaf9d1-020a-5b94-a804-a3ab1e931255
+	fromColumn: 'Shift Posts'.'Site ID'
+	toColumn: Site.'Site ID'
+
+relationship 89ea4d4f-208c-563b-8db2-7a91e5bc4024
+	fromColumn: 'Shift Posts'.'Shift Code'
+	toColumn: Shift.'Shift Code'
+
+relationship 2cbebfe3-d541-5862-9da5-99cbcd707bd0
+	fromColumn: 'Shift Posts'.'Department ID'
+	toColumn: Department.'Department ID'
+
+relationship d793342b-72fb-5484-8bf0-2a6180d34f62
+	fromColumn: 'Shift Posts'.'Gap Reason ID'
+	toColumn: 'Gap Reason'.'Gap Reason ID'
+
+relationship 2597f310-60ac-5cd6-9aa0-aaf67ccd52f7
+	fromColumn: 'Shift Posts'.'Coverage Source ID'
+	toColumn: 'Coverage Source'.'Coverage Source ID'
+
+relationship 0905c895-ec43-5fed-ada7-78434e3ad6f1
+	fromColumn: 'Shift Posts'.'Worked Employee ID'
+	toColumn: Employee.'Employee ID'
+
+relationship 4d194401-f31d-55aa-954f-ddb5ba5e4a51
+	isActive: false
+	fromColumn: 'Shift Posts'.'Scheduled Employee ID'
+	toColumn: Employee.'Employee ID'
+
+relationship ac988e47-69b2-53db-a280-5f9f7df5623a
+	fromColumn: 'Daily Service'.'Service Date'
+	toColumn: Date.Date
+
+relationship 173158f5-9a22-590f-b1c8-f18cbbf7fafa
+	fromColumn: 'Daily Service'.'Site ID'
+	toColumn: Site.'Site ID'
+
+relationship 057e2cd8-1357-5349-887d-4b395389dbe8
+	fromColumn: Incidents.'Shift Date'
+	toColumn: Date.Date
+
+relationship 8ca8f7e0-2149-518d-b134-883e3523831d
+	fromColumn: Incidents.'Site ID'
+	toColumn: Site.'Site ID'
+
+relationship e31ea2cd-0baf-522c-9b51-95b96fead713
+	fromColumn: Incidents.'Shift Code'
+	toColumn: Shift.'Shift Code'
+
+relationship c8cbb33c-a12d-569c-bffe-c577372d80d1
+	fromColumn: Ledger.'Month Start'
+	toColumn: Date.Date
+
+relationship cd47a2fc-493d-5d42-91e7-2606cf5b7526
+	fromColumn: Ledger.'Site ID'
+	toColumn: Site.'Site ID'
+
+relationship 177d49e0-49c6-5038-9832-8de36be15327
+	fromColumn: Ledger.'Account ID'
+	toColumn: Account.'Account ID'
+
+relationship 51d1e3f0-a244-5477-b113-db87e1984e3a
+	fromColumn: Budget.'Month Start'
+	toColumn: Date.Date
+
+relationship 66518a4a-00bf-572a-b5d8-3aece029e1f3
+	fromColumn: Budget.'Site ID'
+	toColumn: Site.'Site ID'
+
+relationship 40cb34d7-204c-568d-b4c1-0d9e82e3f8b0
+	fromColumn: Budget.'Account ID'
+	toColumn: Account.'Account ID'
+
+relationship adc951ee-68d3-5bb7-8cae-69abea25d0b4
+	fromColumn: 'Service Plan'.'Month Start'
+	toColumn: Date.Date
+
+relationship 123548bd-cec8-5173-a9c0-577016d41a84
+	fromColumn: 'Service Plan'.'Site ID'
+	toColumn: Site.'Site ID'

@@ -1,0 +1,52 @@
+table 'Gap Reason'
+	lineageTag: e4c1dc56-ace3-545c-bef1-85340fab57f9
+
+	column 'Gap Reason ID'
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: 647eee7b-b044-5181-97f0-35be69182902
+		summarizeBy: none
+		sourceColumn: Gap Reason ID
+
+		annotation SummarizationSetBy = User
+
+	column Reason
+		dataType: string
+		lineageTag: 3e1f26b7-f325-550f-83fb-577acc221f0d
+		summarizeBy: none
+		sourceColumn: Reason
+		sortByColumn: 'Sort Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Reason Group'
+		dataType: string
+		lineageTag: c19d6167-e290-5e2e-adac-f53dea21316d
+		summarizeBy: none
+		sourceColumn: Reason Group
+
+		annotation SummarizationSetBy = User
+
+	column 'Sort Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4c230dc9-7093-5b1c-8ef5-0323ac08c04d
+		summarizeBy: none
+		sourceColumn: Sort Order
+
+		annotation SummarizationSetBy = User
+
+	partition 'Gap Reason' = m
+		mode: import
+		source =
+				let
+				    Source = LoadCsv("dim_gap_reason", {
+				        {"gap_reason", "Gap Reason ID", type text},
+				        {"reason_name", "Reason", type text},
+				        {"reason_group", "Reason Group", type text},
+				        {"sort_order", "Sort Order", Int64.Type}
+				    })
+				in
+				    Source

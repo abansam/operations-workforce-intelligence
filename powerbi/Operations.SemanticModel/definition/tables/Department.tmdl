@@ -1,0 +1,49 @@
+table Department
+	lineageTag: 475aaa45-a78a-5021-85e8-d973516d2deb
+
+	column 'Department ID'
+		dataType: string
+		isHidden
+		isKey
+		lineageTag: 32dbaecc-7356-5711-a1d0-06ea738d8dde
+		summarizeBy: none
+		sourceColumn: Department ID
+
+		annotation SummarizationSetBy = User
+
+	column Department
+		dataType: string
+		lineageTag: 58b8a3b0-92a0-54f7-b079-98478ba166c4
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = User
+
+	column Position
+		dataType: string
+		lineageTag: 4726601c-75e0-5962-8fe0-0a43585f5e65
+		summarizeBy: none
+		sourceColumn: Position
+
+		annotation SummarizationSetBy = User
+
+	column 'Staff Group'
+		dataType: string
+		lineageTag: 905272be-614c-5a18-aadf-104a56039c55
+		summarizeBy: none
+		sourceColumn: Staff Group
+
+		annotation SummarizationSetBy = User
+
+	partition Department = m
+		mode: import
+		source =
+				let
+				    Source = LoadCsv("dim_department", {
+				        {"department_id", "Department ID", type text},
+				        {"department_name", "Department", type text},
+				        {"position_title", "Position", type text},
+				        {"staff_group", "Staff Group", type text}
+				    })
+				in
+				    Source

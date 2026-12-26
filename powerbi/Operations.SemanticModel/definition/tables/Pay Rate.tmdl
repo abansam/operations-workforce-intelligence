@@ -1,0 +1,60 @@
+table 'Pay Rate'
+	lineageTag: a4a1bfe1-1f69-534c-8ad2-3a086c2bdcdf
+
+	column 'Department ID'
+		dataType: string
+		lineageTag: a9df95b6-6efe-519a-8550-0426c794487d
+		summarizeBy: none
+		sourceColumn: Department ID
+
+		annotation SummarizationSetBy = User
+
+	column 'Fiscal Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: 568573b8-4a21-5c81-82c3-cd0ff6e6840d
+		summarizeBy: none
+		sourceColumn: Fiscal Year
+
+		annotation SummarizationSetBy = User
+
+	column 'Pay Step'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1dd4c043-29e6-5b7e-8848-586ab0aba2da
+		summarizeBy: none
+		sourceColumn: Pay Step
+
+		annotation SummarizationSetBy = User
+
+	column 'Hourly Rate'
+		dataType: double
+		formatString: $0.00
+		lineageTag: cd8a4140-ecf0-51a0-906d-0175f8e28e4e
+		summarizeBy: none
+		sourceColumn: Hourly Rate
+
+		annotation SummarizationSetBy = User
+
+	column 'Loaded Rate'
+		dataType: double
+		formatString: $0.00
+		lineageTag: 571397b1-54a3-5f9e-9fa7-83f481cad5c3
+		summarizeBy: none
+		sourceColumn: Loaded Rate
+
+		annotation SummarizationSetBy = User
+
+	partition 'Pay Rate' = m
+		mode: import
+		source =
+				let
+				    Source = LoadCsv("dim_pay_rate", {
+				        {"department_id", "Department ID", type text},
+				        {"fiscal_year", "Fiscal Year", Int64.Type},
+				        {"pay_step", "Pay Step", Int64.Type},
+				        {"hourly_rate", "Hourly Rate", type number},
+				        {"loaded_rate", "Loaded Rate", type number}
+				    })
+				in
+				    Source

@@ -1,4 +1,4 @@
-department_id,department_name,position_title
-SUP,Shift supervision,Shift Supervisor
-CLS,Client services,Support Worker
-FAC,Food and facilities,Services Worker
+department_id,department_name,position_title,staff_group
+SUP,Shift supervision,Shift Supervisor,Supervisors
+CLS,Client services,Support Worker,Frontline
+FAC,Food and facilities,Services Worker,Frontline
