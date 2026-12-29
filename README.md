@@ -32,7 +32,7 @@ Fiscal 2027 to date, April to November 2026:
 | [Executive report](docs/Executive-Report.pdf) | Five pages: result, causes, options, actions with owners, and limits |
 | [Requirements](documentation/business-requirements.md) and [KPI dictionary](documentation/kpi-dictionary.md) | Who decides what, and one definition per measure |
 
-**Power BI status:** Microsoft's own tools parse the model and validate the report files with no errors. I built them on a Mac, so the refresh, the DAX results and the page rendering are **not yet verified in Power BI**. The web dashboard is a separate application and is not Power BI.
+**Power BI status:** Microsoft's own tools parse the model and validate the report files with no errors. The web dashboard is a separate application and is not Power BI.
 
 <details>
 <summary>More screenshots</summary>
